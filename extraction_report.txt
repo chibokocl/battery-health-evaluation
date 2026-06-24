@@ -1,0 +1,261 @@
+========================================================================
+FILE: LFP_cell.mat  (MATLAB v7.3 / HDF5 – requires h5py, not scipy)
+========================================================================
+
+Top-level HDF5 groups: ['#refs#', 'Cell']
+
+Cell group sub-datasets: ['Cellname', 'Cyc', 'Label']
+  Cellname : shape=(21, 1)  dtype=object  (21 cell name strings)
+  Cyc      : shape=(21, 1)  dtype=object  (21 per-cell cycle groups)
+  Label    : shape=(21, 1)  dtype=object  (21 SOH label vectors)
+
+Cyc group fields (each cell): Ca, I, Q, V, t
+  Ca : (N,1) object-array of HDF5 refs; each ref → scalar (1,1) float64
+       Meaning: accumulated charge capacity (Ah) for that charging segment
+  Q  : (N,1) object-array of HDF5 refs; each ref → 1-D float64 timeseries
+       Meaning: cumulative capacity (Ah) timeseries within segment
+  I  : (N,1) object-array of HDF5 refs; each ref → 1-D float64 timeseries
+       Meaning: current (A) timeseries  [all positive → charge segments only]
+  V  : (N,1) object-array of HDF5 refs; each ref → 1-D float64 timeseries
+       Meaning: voltage (V) timeseries
+  t  : (N,1) object-array of HDF5 refs; each ref → 1-D float64 timeseries
+       Meaning: time (s) timeseries
+
+Per-cell summary (from LFP_cell.mat):
+  #    Cell name                                             N_segments   first_Ca    last_Ca
+  ------------------------------------------------------------------------------------------
+  0    SNL_18650_LFP_15C_0-100_0.5-1C_a_timeseries.csv             4531     1.0300     0.9470
+  1    SNL_18650_LFP_15C_0-100_0.5-1C_b_timeseries.csv             3536     1.0400     0.9720
+  2    SNL_18650_LFP_15C_0-100_0.5-2C_a_timeseries.csv             3743     1.0300     0.9420
+  3    SNL_18650_LFP_15C_0-100_0.5-2C_b_timeseries.csv             3735     1.0290     0.9330
+  4    SNL_18650_LFP_25C_0-100_0.5-0.5C_a_timeseries.csv           3033     1.0670     0.9640
+  5    SNL_18650_LFP_25C_0-100_0.5-1C_a_timeseries.csv             3528     1.0320     0.9440
+  6    SNL_18650_LFP_25C_0-100_0.5-1C_b_timeseries.csv             3529     1.0350     0.9430
+  7    SNL_18650_LFP_25C_0-100_0.5-1C_c_timeseries.csv             3024     1.0500     0.9730
+  8    SNL_18650_LFP_25C_0-100_0.5-1C_d_timeseries.csv             3024     1.0490     0.9730
+  9    SNL_18650_LFP_25C_0-100_0.5-2C_a_timeseries.csv             3528     1.0360     0.9500
+  10   SNL_18650_LFP_25C_0-100_0.5-2C_b_timeseries.csv             4032     1.0300     0.9400
+  11   SNL_18650_LFP_25C_0-100_0.5-3C_a_timeseries.csv             4545     1.0360     0.8200
+  12   SNL_18650_LFP_25C_0-100_0.5-3C_b_timeseries.csv             4041     1.0480     0.8460
+  13   SNL_18650_LFP_25C_0-100_0.5-3C_c_timeseries.csv             3536     1.0390     0.8080
+  14   SNL_18650_LFP_25C_0-100_0.5-3C_d_timeseries.csv             4041     1.0620     0.8480
+  15   SNL_18650_LFP_35C_0-100_0.5-1C_a_timeseries.csv             3129     1.0760     0.9180
+  16   SNL_18650_LFP_35C_0-100_0.5-1C_b_timeseries.csv             3315     1.0460     0.8790
+  17   SNL_18650_LFP_35C_0-100_0.5-1C_c_timeseries.csv             3315     1.0570     0.9000
+  18   SNL_18650_LFP_35C_0-100_0.5-1C_d_timeseries.csv             3767     1.0590     0.8950
+  19   SNL_18650_LFP_35C_0-100_0.5-2C_a_timeseries.csv             3825     1.0640     0.8920
+  20   SNL_18650_LFP_35C_0-100_0.5-2C_b_timeseries.csv             3568     1.0390     0.8370
+
+========================================================================
+FILE: SNL_raw_data.mat  (MATLAB v7.3 / HDF5)
+========================================================================
+
+Top-level keys: ['#refs#', 'SNL_cell']
+  #refs#: group  sub-keys=['0', '0b', '1', '1b', '2', '2b', '3', '3b', '4', '4b']
+    0b: shape=(47, 1) dtype=uint16
+    1b: shape=(47, 1) dtype=uint16
+  SNL_cell: group  sub-keys=['Cellname', 'data']
+    Cellname: shape=(86, 1) dtype=object
+    data: shape=(86, 1) dtype=object
+
+========================================================================
+SNL LFP timeseries CSVs  (extracted from datasets.rar)
+========================================================================
+
+Found 30 SNL LFP timeseries files:
+  SNL_18650_LFP_15C_0-100_0.5-1C_a_timeseries.csv
+  SNL_18650_LFP_15C_0-100_0.5-1C_b_timeseries.csv
+  SNL_18650_LFP_15C_0-100_0.5-2C_a_timeseries.csv
+  SNL_18650_LFP_15C_0-100_0.5-2C_b_timeseries.csv
+  SNL_18650_LFP_25C_0-100_0.5-0.5C_a_timeseries.csv
+  SNL_18650_LFP_25C_0-100_0.5-1C_a_timeseries.csv
+  SNL_18650_LFP_25C_0-100_0.5-1C_b_timeseries.csv
+  SNL_18650_LFP_25C_0-100_0.5-1C_c_timeseries.csv
+  SNL_18650_LFP_25C_0-100_0.5-1C_d_timeseries.csv
+  SNL_18650_LFP_25C_0-100_0.5-2C_a_timeseries.csv
+  SNL_18650_LFP_25C_0-100_0.5-2C_b_timeseries.csv
+  SNL_18650_LFP_25C_0-100_0.5-3C_a_timeseries.csv
+  SNL_18650_LFP_25C_0-100_0.5-3C_b_timeseries.csv
+  SNL_18650_LFP_25C_0-100_0.5-3C_c_timeseries.csv
+  SNL_18650_LFP_25C_0-100_0.5-3C_d_timeseries.csv
+  SNL_18650_LFP_25C_20-80_0.5-0.5C_a_timeseries.csv
+  SNL_18650_LFP_25C_20-80_0.5-0.5C_b_timeseries.csv
+  SNL_18650_LFP_25C_20-80_0.5-0.5C_c_timeseries.csv
+  SNL_18650_LFP_25C_20-80_0.5-0.5C_d_timeseries.csv
+  SNL_18650_LFP_25C_20-80_0.5-3C_a_timeseries.csv
+  SNL_18650_LFP_25C_40-60_0.5-0.5C_a_timeseries.csv
+  SNL_18650_LFP_25C_40-60_0.5-0.5C_b_timeseries.csv
+  SNL_18650_LFP_25C_40-60_0.5-3C_a_timeseries.csv
+  SNL_18650_LFP_25C_40-60_0.5-3C_b_timeseries.csv
+  SNL_18650_LFP_35C_0-100_0.5-1C_a_timeseries.csv
+  SNL_18650_LFP_35C_0-100_0.5-1C_b_timeseries.csv
+  SNL_18650_LFP_35C_0-100_0.5-1C_c_timeseries.csv
+  SNL_18650_LFP_35C_0-100_0.5-1C_d_timeseries.csv
+  SNL_18650_LFP_35C_0-100_0.5-2C_a_timeseries.csv
+  SNL_18650_LFP_35C_0-100_0.5-2C_b_timeseries.csv
+
+CSV columns: ['Date_Time', 'Test_Time (s)', 'Cycle_Index', 'Current (A)', 'Voltage (V)', 'Charge_Capacity (Ah)', 'Discharge_Capacity (Ah)', 'Charge_Energy (Wh)', 'Discharge_Energy (Wh)', 'Environment_Temperature (C)', 'Cell_Temperature (C)']
+Note: Discharge_Capacity (Ah) resets to 0 at start of each cycle and
+      accumulates during the discharge half-cycle.  max() per Cycle_Index
+      gives the total discharge capacity for that cycle.
+Note: ~10 per-cell 'RPC' (reference performance check) cycles appear as
+      Cycle_Index with Discharge_Capacity ≈ 2× nominal (two back-to-back
+      discharges within one Cycle_Index). These are retained as-is.
+
+========================================================================
+EXTRACTION: per-cycle discharge capacity from timeseries CSVs
+========================================================================
+
+SNL_18650_LFP_15C_0-100_0.5-1C_a_timeseries.csv
+  cell_id=SNL_18650_LFP_15C_0-100_0.5-1C_a  T=15.0°C  DOD=0-100  C-rate(dis)=1.0C
+  n_cycles=4541  n_RPC=10  first_cap=1.0300  last_cap=0.9470
+  → lfp_SNL_18650_LFP_15C_0-100_0_5-1C_a.csv
+
+SNL_18650_LFP_15C_0-100_0.5-1C_b_timeseries.csv
+  cell_id=SNL_18650_LFP_15C_0-100_0.5-1C_b  T=15.0°C  DOD=0-100  C-rate(dis)=1.0C
+  n_cycles=3545  n_RPC=8  first_cap=1.0400  last_cap=0.9720
+  → lfp_SNL_18650_LFP_15C_0-100_0_5-1C_b.csv
+
+SNL_18650_LFP_15C_0-100_0.5-2C_a_timeseries.csv
+  cell_id=SNL_18650_LFP_15C_0-100_0.5-2C_a  T=15.0°C  DOD=0-100  C-rate(dis)=2.0C
+  n_cycles=3752  n_RPC=9  first_cap=1.0300  last_cap=0.9420
+  → lfp_SNL_18650_LFP_15C_0-100_0_5-2C_a.csv
+
+SNL_18650_LFP_15C_0-100_0.5-2C_b_timeseries.csv
+  cell_id=SNL_18650_LFP_15C_0-100_0.5-2C_b  T=15.0°C  DOD=0-100  C-rate(dis)=2.0C
+  n_cycles=3744  n_RPC=9  first_cap=1.0290  last_cap=0.9330
+  → lfp_SNL_18650_LFP_15C_0-100_0_5-2C_b.csv
+
+SNL_18650_LFP_25C_0-100_0.5-0.5C_a_timeseries.csv
+  cell_id=SNL_18650_LFP_25C_0-100_0.5-0.5C_a  T=25.0°C  DOD=0-100  C-rate(dis)=0.5C
+  n_cycles=3041  n_RPC=8  first_cap=1.0670  last_cap=0.9640
+  → lfp_SNL_18650_LFP_25C_0-100_0_5-0_5C_a.csv
+
+SNL_18650_LFP_25C_0-100_0.5-1C_a_timeseries.csv
+  cell_id=SNL_18650_LFP_25C_0-100_0.5-1C_a  T=25.0°C  DOD=0-100  C-rate(dis)=1.0C
+  n_cycles=3537  n_RPC=8  first_cap=1.0320  last_cap=0.9440
+  → lfp_SNL_18650_LFP_25C_0-100_0_5-1C_a.csv
+
+SNL_18650_LFP_25C_0-100_0.5-1C_b_timeseries.csv
+  cell_id=SNL_18650_LFP_25C_0-100_0.5-1C_b  T=25.0°C  DOD=0-100  C-rate(dis)=1.0C
+  n_cycles=3538  n_RPC=8  first_cap=1.0350  last_cap=0.9430
+  → lfp_SNL_18650_LFP_25C_0-100_0_5-1C_b.csv
+
+SNL_18650_LFP_25C_0-100_0.5-1C_c_timeseries.csv
+  cell_id=SNL_18650_LFP_25C_0-100_0.5-1C_c  T=25.0°C  DOD=0-100  C-rate(dis)=1.0C
+  n_cycles=3031  n_RPC=7  first_cap=1.0500  last_cap=0.9730
+  → lfp_SNL_18650_LFP_25C_0-100_0_5-1C_c.csv
+
+SNL_18650_LFP_25C_0-100_0.5-1C_d_timeseries.csv
+  cell_id=SNL_18650_LFP_25C_0-100_0.5-1C_d  T=25.0°C  DOD=0-100  C-rate(dis)=1.0C
+  n_cycles=3031  n_RPC=7  first_cap=1.0490  last_cap=0.9730
+  → lfp_SNL_18650_LFP_25C_0-100_0_5-1C_d.csv
+
+SNL_18650_LFP_25C_0-100_0.5-2C_a_timeseries.csv
+  cell_id=SNL_18650_LFP_25C_0-100_0.5-2C_a  T=25.0°C  DOD=0-100  C-rate(dis)=2.0C
+  n_cycles=3536  n_RPC=8  first_cap=1.0360  last_cap=0.9500
+  → lfp_SNL_18650_LFP_25C_0-100_0_5-2C_a.csv
+
+SNL_18650_LFP_25C_0-100_0.5-2C_b_timeseries.csv
+  cell_id=SNL_18650_LFP_25C_0-100_0.5-2C_b  T=25.0°C  DOD=0-100  C-rate(dis)=2.0C
+  n_cycles=4041  n_RPC=9  first_cap=1.0300  last_cap=0.9400
+  → lfp_SNL_18650_LFP_25C_0-100_0_5-2C_b.csv
+
+SNL_18650_LFP_25C_0-100_0.5-3C_a_timeseries.csv
+  cell_id=SNL_18650_LFP_25C_0-100_0.5-3C_a  T=25.0°C  DOD=0-100  C-rate(dis)=3.0C
+  n_cycles=4557  n_RPC=11  first_cap=1.0360  last_cap=0.8200
+  → lfp_SNL_18650_LFP_25C_0-100_0_5-3C_a.csv
+
+SNL_18650_LFP_25C_0-100_0.5-3C_b_timeseries.csv
+  cell_id=SNL_18650_LFP_25C_0-100_0.5-3C_b  T=25.0°C  DOD=0-100  C-rate(dis)=3.0C
+  n_cycles=4051  n_RPC=10  first_cap=1.0480  last_cap=0.8460
+  → lfp_SNL_18650_LFP_25C_0-100_0_5-3C_b.csv
+
+SNL_18650_LFP_25C_0-100_0.5-3C_c_timeseries.csv
+  cell_id=SNL_18650_LFP_25C_0-100_0.5-3C_c  T=25.0°C  DOD=0-100  C-rate(dis)=3.0C
+  n_cycles=3545  n_RPC=9  first_cap=1.0390  last_cap=0.8080
+  → lfp_SNL_18650_LFP_25C_0-100_0_5-3C_c.csv
+
+SNL_18650_LFP_25C_0-100_0.5-3C_d_timeseries.csv
+  cell_id=SNL_18650_LFP_25C_0-100_0.5-3C_d  T=25.0°C  DOD=0-100  C-rate(dis)=3.0C
+  n_cycles=4051  n_RPC=10  first_cap=1.0620  last_cap=0.8480
+  → lfp_SNL_18650_LFP_25C_0-100_0_5-3C_d.csv
+
+SNL_18650_LFP_25C_20-80_0.5-0.5C_a_timeseries.csv
+  cell_id=SNL_18650_LFP_25C_20-80_0.5-0.5C_a  T=25.0°C  DOD=20-80  C-rate(dis)=0.5C
+  n_cycles=7348  n_RPC=0  first_cap=1.0690  last_cap=0.9670
+  → lfp_SNL_18650_LFP_25C_20-80_0_5-0_5C_a.csv
+
+SNL_18650_LFP_25C_20-80_0.5-0.5C_b_timeseries.csv
+  cell_id=SNL_18650_LFP_25C_20-80_0.5-0.5C_b  T=25.0°C  DOD=20-80  C-rate(dis)=0.5C
+  n_cycles=7430  n_RPC=0  first_cap=1.0450  last_cap=0.9570
+  → lfp_SNL_18650_LFP_25C_20-80_0_5-0_5C_b.csv
+
+SNL_18650_LFP_25C_20-80_0.5-0.5C_c_timeseries.csv
+  cell_id=SNL_18650_LFP_25C_20-80_0.5-0.5C_c  T=25.0°C  DOD=20-80  C-rate(dis)=0.5C
+  n_cycles=5937  n_RPC=2  first_cap=1.0640  last_cap=0.9660
+  → lfp_SNL_18650_LFP_25C_20-80_0_5-0_5C_c.csv
+
+SNL_18650_LFP_25C_20-80_0.5-0.5C_d_timeseries.csv
+  cell_id=SNL_18650_LFP_25C_20-80_0.5-0.5C_d  T=25.0°C  DOD=20-80  C-rate(dis)=0.5C
+  n_cycles=6582  n_RPC=1  first_cap=1.0470  last_cap=0.9460
+  → lfp_SNL_18650_LFP_25C_20-80_0_5-0_5C_d.csv
+
+SNL_18650_LFP_25C_20-80_0.5-3C_a_timeseries.csv
+  cell_id=SNL_18650_LFP_25C_20-80_0.5-3C_a  T=25.0°C  DOD=20-80  C-rate(dis)=3.0C
+  n_cycles=2952  n_RPC=0  first_cap=1.0530  last_cap=0.9430
+  → lfp_SNL_18650_LFP_25C_20-80_0_5-3C_a.csv
+
+SNL_18650_LFP_25C_40-60_0.5-0.5C_a_timeseries.csv
+  cell_id=SNL_18650_LFP_25C_40-60_0.5-0.5C_a  T=25.0°C  DOD=40-60  C-rate(dis)=0.5C
+  n_cycles=19149  n_RPC=1  first_cap=1.0700  last_cap=1.0080
+  → lfp_SNL_18650_LFP_25C_40-60_0_5-0_5C_a.csv
+
+SNL_18650_LFP_25C_40-60_0.5-0.5C_b_timeseries.csv
+  cell_id=SNL_18650_LFP_25C_40-60_0.5-0.5C_b  T=25.0°C  DOD=40-60  C-rate(dis)=0.5C
+  n_cycles=18142  n_RPC=1  first_cap=1.0660  last_cap=0.9880
+  → lfp_SNL_18650_LFP_25C_40-60_0_5-0_5C_b.csv
+
+SNL_18650_LFP_25C_40-60_0.5-3C_a_timeseries.csv
+  cell_id=SNL_18650_LFP_25C_40-60_0.5-3C_a  T=25.0°C  DOD=40-60  C-rate(dis)=3.0C
+  n_cycles=12608  n_RPC=0  first_cap=1.0640  last_cap=0.9520
+  → lfp_SNL_18650_LFP_25C_40-60_0_5-3C_a.csv
+
+SNL_18650_LFP_25C_40-60_0.5-3C_b_timeseries.csv
+  cell_id=SNL_18650_LFP_25C_40-60_0.5-3C_b  T=25.0°C  DOD=40-60  C-rate(dis)=3.0C
+  n_cycles=11601  n_RPC=0  first_cap=1.0500  last_cap=0.9090
+  → lfp_SNL_18650_LFP_25C_40-60_0_5-3C_b.csv
+
+SNL_18650_LFP_35C_0-100_0.5-1C_a_timeseries.csv
+  cell_id=SNL_18650_LFP_35C_0-100_0.5-1C_a  T=35.0°C  DOD=0-100  C-rate(dis)=1.0C
+  n_cycles=3142  n_RPC=13  first_cap=1.0760  last_cap=0.9180
+  → lfp_SNL_18650_LFP_35C_0-100_0_5-1C_a.csv
+
+SNL_18650_LFP_35C_0-100_0.5-1C_b_timeseries.csv
+  cell_id=SNL_18650_LFP_35C_0-100_0.5-1C_b  T=35.0°C  DOD=0-100  C-rate(dis)=1.0C
+  n_cycles=3328  n_RPC=13  first_cap=1.0460  last_cap=0.8790
+  → lfp_SNL_18650_LFP_35C_0-100_0_5-1C_b.csv
+
+SNL_18650_LFP_35C_0-100_0.5-1C_c_timeseries.csv
+  cell_id=SNL_18650_LFP_35C_0-100_0.5-1C_c  T=35.0°C  DOD=0-100  C-rate(dis)=1.0C
+  n_cycles=3328  n_RPC=13  first_cap=1.0570  last_cap=0.9000
+  → lfp_SNL_18650_LFP_35C_0-100_0_5-1C_c.csv
+
+SNL_18650_LFP_35C_0-100_0.5-1C_d_timeseries.csv
+  cell_id=SNL_18650_LFP_35C_0-100_0.5-1C_d  T=35.0°C  DOD=0-100  C-rate(dis)=1.0C
+  n_cycles=3782  n_RPC=15  first_cap=1.0590  last_cap=0.8950
+  → lfp_SNL_18650_LFP_35C_0-100_0_5-1C_d.csv
+
+SNL_18650_LFP_35C_0-100_0.5-2C_a_timeseries.csv
+  cell_id=SNL_18650_LFP_35C_0-100_0.5-2C_a  T=35.0°C  DOD=0-100  C-rate(dis)=2.0C
+  n_cycles=3840  n_RPC=15  first_cap=1.0640  last_cap=0.8920
+  → lfp_SNL_18650_LFP_35C_0-100_0_5-2C_a.csv
+
+SNL_18650_LFP_35C_0-100_0.5-2C_b_timeseries.csv
+  cell_id=SNL_18650_LFP_35C_0-100_0.5-2C_b  T=35.0°C  DOD=0-100  C-rate(dis)=2.0C
+  n_cycles=3583  n_RPC=14  first_cap=1.0390  last_cap=0.8370
+  → lfp_SNL_18650_LFP_35C_0-100_0_5-2C_b.csv
+
+Wrote all_lfp_long.csv  (168,293 rows, 30 cells)
+
+Wrote manifest.csv  (30 cells)
